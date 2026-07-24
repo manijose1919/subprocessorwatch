@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Changes — SubProcessorWatch{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>All recorded changes <span class="muted">({{ changes|length }})</span></h2>
+  {% if changes %}
+  <table>
+    <tr><th>Detected</th><th>Vendor</th><th>Type</th><th>Summary</th></tr>
+    {% for c in changes %}
+    <tr>
+      <td class="muted">{{ c.detected_at }}</td>
+      <td><a class="vlink" href="/vendor/{{ c.vendor_id }}">{{ c.vendor_name }}</a></td>
+      <td><span class="badge {{ c.change_type }}">{{ c.change_type }}</span></td>
+      <td>{{ c.summary }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="muted">No changes recorded yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

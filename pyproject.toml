@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subprocessorwatch"
+version = "1.0.0"
+description = "Vendor sub-processor & DPA drift monitoring — Free / Community Edition."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "SubProcessorWatch" }]
+dependencies = [
+    "httpx>=0.28",
+    "beautifulsoup4>=4.13",
+    "jinja2>=3.1",
+    "typer>=0.15",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3"]
+
+[project.scripts]
+spw = "subprocessorwatch.core.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

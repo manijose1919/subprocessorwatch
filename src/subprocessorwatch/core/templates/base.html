@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SubProcessorWatch{% endblock %}</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --ink:#e2e8f0; --muted:#94a3b8;
+            --accent:#38bdf8; --add:#166534; --del:#7f1d1d; --line:#334155; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: ui-sans-serif, system-ui, Segoe UI, Roboto, sans-serif;
+           background:var(--bg); color:var(--ink); }
+    header { padding:1rem 1.5rem; border-bottom:1px solid var(--line);
+             display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap; }
+    header h1 { font-size:1.15rem; margin:0; color:var(--accent); }
+    nav a { color:var(--ink); text-decoration:none; margin-right:1rem; }
+    nav a:hover { color:var(--accent); }
+    .tier { margin-left:auto; font-size:.8rem; color:var(--muted);
+            border:1px solid var(--line); padding:.2rem .6rem; border-radius:999px; }
+    main { padding:1.5rem; max-width:1000px; margin:0 auto; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:10px;
+            padding:1rem 1.25rem; margin-bottom:1rem; }
+    table { width:100%; border-collapse:collapse; font-size:.9rem; }
+    th, td { text-align:left; padding:.5rem .6rem; border-bottom:1px solid var(--line); }
+    th { color:var(--muted); font-weight:600; }
+    a.vlink { color:var(--accent); text-decoration:none; }
+    .badge { font-size:.72rem; padding:.15rem .5rem; border-radius:999px; }
+    .badge.modified { background:#78350f; color:#fde68a; }
+    .badge.initial  { background:#1e3a8a; color:#bfdbfe; }
+    .badge.unchanged{ background:#334155; color:#cbd5e1; }
+    .muted { color:var(--muted); font-size:.85rem; }
+    .add { color:#4ade80; } .del { color:#f87171; }
+    pre { white-space:pre-wrap; word-break:break-word; }
+    footer { color:var(--muted); font-size:.75rem; padding:1rem 1.5rem;
+             border-top:1px solid var(--line); }
+    /* difflib HtmlDiff table */
+    table.diff { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.8rem; }
+    .diff_add { background:var(--add); } .diff_sub { background:var(--del); }
+    .diff_header, td.diff_header { color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SubProcessorWatch</h1>
+    <nav>
+      <a href="/">Overview</a>
+      <a href="/changes">Changes</a>
+    </nav>
+    <span class="tier">Tier: {{ tier|upper }}</span>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+    {% for panel in panels %}
+    <div class="card">{{ panel|safe }}</div>
+    {% endfor %}
+  </main>
+  <footer>SubProcessorWatch v{{ version }} — local monitoring dashboard (read-only).</footer>
+</body>
+</html>

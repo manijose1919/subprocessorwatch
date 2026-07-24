@@ -1,0 +1,21 @@
+# SubProcessorWatch — example configuration
+# Copy to <SPW_HOME>/spw.toml (default: ~/.subprocessorwatch/spw.toml).
+# Every value can also be set via an SPW_* environment variable.
+
+# --- Core (Free) ----------------------------------------------------------
+dashboard_host = "127.0.0.1"
+dashboard_port = 8787
+request_timeout = 20.0
+max_content_bytes = 5000000
+user_agent = "SubProcessorWatch/0.1 (+https://subprocessorwatch.local)"
+
+# --- Premium: alerting ----------------------------------------------------
+# slack_webhook = "https://hooks.slack.com/services/XXX/YYY/ZZZ"
+# smtp_host = "smtp.example.com"
+# smtp_port = 587
+# smtp_from = "alerts@yourco.example"
+# smtp_to   = "privacy-team@yourco.example"
+
+# --- Pro: webhook + retention --------------------------------------------
+# pro_webhook = "https://siem.yourco.example/ingest/spw"
+# pro_retention_keep = 10   # snapshots to keep in full (raw HTML) per vendor

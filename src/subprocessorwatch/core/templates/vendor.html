@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ vendor.name }} — SubProcessorWatch{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>{{ vendor.name }}</h2>
+  <p class="muted">{{ vendor.url }}</p>
+  <p class="muted">Monitoring since {{ vendor.created_at }} · {{ snapshot_count }} snapshot(s)</p>
+</div>
+
+<div class="card">
+  <h3>Latest change</h3>
+  {% if last_change %}
+    <p><span class="badge {{ last_change.change_type }}">{{ last_change.change_type }}</span>
+       <span class="muted">{{ last_change.detected_at }}</span></p>
+    {% if last_change.added %}
+      <p class="add">Added:</p>
+      <pre class="add">{% for a in last_change.added %}+ {{ a }}
+{% endfor %}</pre>
+    {% endif %}
+    {% if last_change.removed %}
+      <p class="del">Removed:</p>
+      <pre class="del">{% for r in last_change.removed %}- {{ r }}
+{% endfor %}</pre>
+    {% endif %}
+  {% else %}
+    <p class="muted">No change recorded yet.</p>
+  {% endif %}
+</div>
+
+{% if diff_table %}
+<div class="card">
+  <h3>Diff (previous → current)</h3>
+  {{ diff_table|safe }}
+</div>
+{% endif %}
+{% endblock %}

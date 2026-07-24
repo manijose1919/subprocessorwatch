@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Overview — SubProcessorWatch{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Monitored vendors <span class="muted">({{ vendors|length }})</span></h2>
+  {% if vendors %}
+  <table>
+    <tr><th>Vendor</th><th>Last checked</th><th>Status</th><th>Snapshots</th></tr>
+    {% for row in vendors %}
+    <tr>
+      <td><a class="vlink" href="/vendor/{{ row.vendor.id }}">{{ row.vendor.name }}</a>
+          <div class="muted">{{ row.vendor.url }}</div></td>
+      <td class="muted">{{ row.last_checked or "never" }}</td>
+      <td>
+        {% if row.last_change %}
+          <span class="badge {{ row.last_change.change_type }}">{{ row.last_change.change_type }}</span>
+        {% else %}
+          <span class="badge unchanged">no data</span>
+        {% endif %}
+      </td>
+      <td class="muted">{{ row.snapshot_count }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="muted">No vendors yet. Add one with <code>spw add "Acme" https://acme.example/subprocessors</code>.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Recent changes</h2>
+  {% if changes %}
+  <table>
+    <tr><th>Detected</th><th>Vendor</th><th>Type</th><th>Summary</th></tr>
+    {% for c in changes %}
+    <tr>
+      <td class="muted">{{ c.detected_at }}</td>
+      <td>{{ c.vendor_name }}</td>
+      <td><span class="badge {{ c.change_type }}">{{ c.change_type }}</span></td>
+      <td>{{ c.summary }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="muted">No changes recorded yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
